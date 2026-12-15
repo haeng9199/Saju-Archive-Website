@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Nanum+Brush+Script&family=Gowun+Batang:wght@400&family=Gowun+Dodum&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#3a1a6b}
+*{box-sizing:border-box}
+a{color:#6a37a8;text-decoration:none}
+a:hover{color:#3a1867}
+select,input,button{font-family:inherit}
+option{background:#fff;color:#2a1f3a}
+::selection{background:#7a44c4;color:#fff}
+nav::-webkit-scrollbar{display:none}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bgIn{from{opacity:.35;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+</style>
+<script src="./saju.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#0b0e13"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0e13"></rect><rect x="30" y="30" width="40" height="40" rx="3" fill="#9e3b2a"></rect><text x="50" y="57" text-anchor="middle" font-size="20" font-family="serif" font-weight="700" fill="#f6eee0">命</text></svg></template>
+</helmet>
+
+<sc-if value="{{ isInput }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="01 입력" style="position:relative;min-height:100vh;color:#f1ebdf;overflow:hidden;font-family:'Gowun Dodum',sans-serif;background:#b89ad8">
+  <img src="./img/m/hd-start.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% center">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,24,110,.55) 0%,rgba(110,60,180,.18) 38%,rgba(90,44,150,.3) 70%,rgba(58,24,110,.6) 100%)"></div>
+  
+
+  <div style="position:relative;max-width:480px;margin:0 auto;padding:18px 20px 28px;display:flex;flex-direction:column;gap:28px;min-height:100vh">
+    <header style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:14px;color:#fff">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div style="flex:none;width:40px;height:40px;background:linear-gradient(135deg,#8a52d0,#3a1867);color:#fff;border:1.5px solid #e6c98f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:14px;line-height:1.05;border-radius:6px"><span>天</span><span>地</span></div>
+        <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:26px;letter-spacing:.06em;white-space:nowrap">천지사주</span>
+      </div>
+      
+    </header>
+
+    <main style="flex:1;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:16px;padding-top:6vh;color:#fff">
+        <span style="font-size:13px;letter-spacing:.42em;color:#ffe27a;text-shadow:0 1px 6px rgba(40,10,80,.6)">四柱八字 · SAJU READING</span>
+        <h1 style="margin:0;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:96px;line-height:1;color:#fff;text-shadow:0 0 28px rgba(190,140,255,.95),0 0 8px rgba(190,140,255,.8);word-break:keep-all">천지사주</h1>
+        <span style="font-family:'Nanum Brush Script',cursive;font-size:30px;color:#fff;text-shadow:0 2px 10px rgba(40,10,80,.6)">당신의 <span style="color:#ffe27a">인생</span>을 밝혀드립니다</span>
+        <p style="margin:0;font-size:15px;line-height:1.85;color:#fff;text-shadow:0 1px 8px rgba(40,10,80,.7);text-wrap:pretty;word-break:keep-all">태어난 해·달·날·시의 여덟 글자를 하나씩 풀어서, 성격부터 돈·일·사랑·건강·10년 대운까지 13페이지로 정리해 드려요. 듣기 좋은 말만 하지 않고, 조심할 시기와 약한 곳도 솔직하게 말씀드려요.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="8">
+            <span style="font-size:12px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px);white-space:nowrap">{{ c }}</span>
+          </sc-for>
+        </div>
+      </div>
+
+      <form onSubmit="{{ onSubmit }}" style="color:#2a1f3a;width:100%;background:rgba(252,249,255,.94);backdrop-filter:blur(22px);border:2px solid #e4c68c;border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;gap:20px;box-shadow:0 16px 40px rgba(40,10,80,.28)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+          <h2 style="margin:0;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:32px;white-space:nowrap">내 정보 입력</h2>
+          <button type="button" onClick="{{ onSample }}" style="background:none;border:none;color:#7a44c4;font-size:13px;cursor:pointer;padding:0;white-space:nowrap;text-decoration:underline;text-underline-offset:4px">예시로 채우기</button>
+        </div>
+
+        <label style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:12.5px;color:rgba(42,31,58,0.72)">이름</span>
+          <input value="{{ form.name }}" onChange="{{ onName }}" placeholder="홍길동" style="height:52px;border:1px solid #dccbf0;background:#f5effc;border-radius:12px;padding:0 16px;font-size:16px;color:#2a1f3a;outline:none" style-focus="border-color:#7a44c4">
+        </label>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12.5px;color:rgba(42,31,58,0.72)">성별</span>
+            <div style="display:flex;gap:4px;padding:4px;background:#f5effc;border:1px solid #dccbf0;border-radius:12px">
+              <button type="button" onClick="{{ onFemale }}" style="flex:1;height:42px;font-size:15px;cursor:pointer;border:none;border-radius:9px;background:{{ segF.bg }};color:{{ segF.fg }}">여성</button>
+              <button type="button" onClick="{{ onMale }}" style="flex:1;height:42px;font-size:15px;cursor:pointer;border:none;border-radius:9px;background:{{ segM.bg }};color:{{ segM.fg }}">남성</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:12.5px;color:rgba(42,31,58,0.72)">달력</span>
+            <div style="display:flex;gap:4px;padding:4px;background:#f5effc;border:1px solid #dccbf0;border-radius:12px">
+              <button type="button" onClick="{{ onSolar }}" style="flex:1;height:42px;font-size:15px;cursor:pointer;border:none;border-radius:9px;background:{{ segS.bg }};color:{{ segS.fg }}">양력</button>
+              <button type="button" onClick="{{ onLunar }}" style="flex:1;height:42px;font-size:15px;cursor:pointer;border:none;border-radius:9px;background:{{ segL.bg }};color:{{ segL.fg }}">음력</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:12.5px;color:rgba(42,31,58,0.72)">생년월일</span>
+          <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px">
+            <div style="position:relative;display:flex;align-items:center">
+              <input type="text" inputmode="numeric" maxlength="4" value="{{ form.y }}" onChange="{{ onY }}" placeholder="1990" style="width:100%;height:52px;border:1px solid #dccbf0;background:#f5effc;border-radius:12px;padding:0 34px 0 14px;font-size:16px;color:#2a1f3a;outline:none" style-focus="border-color:#7a44c4">
+              <span style="position:absolute;right:13px;font-size:14px;color:rgba(42,31,58,0.62);pointer-events:none">년</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center">
+              <input type="text" inputmode="numeric" maxlength="2" value="{{ form.m }}" onChange="{{ onM }}" placeholder="5" style="width:100%;height:52px;border:1px solid #dccbf0;background:#f5effc;border-radius:12px;padding:0 34px 0 14px;font-size:16px;color:#2a1f3a;outline:none" style-focus="border-color:#7a44c4">
+              <span style="position:absolute;right:13px;font-size:14px;color:rgba(42,31,58,0.62);pointer-events:none">월</span>
+            </div>
+            <div style="position:relative;display:flex;align-items:center">
+              <input type="text" inputmode="numeric" maxlength="2" value="{{ form.d }}" onChange="{{ onD }}" placeholder="12" style="width:100%;height:52px;border:1px solid #dccbf0;background:#f5effc;border-radius:12px;padding:0 34px 0 14px;font-size:16px;color:#2a1f3a;outline:none" style-focus="border-color:#7a44c4">
+              <span style="position:absolute;right:13px;font-size:14px;color:rgba(42,31,58,0.62);pointer-events:none">일</span>
+            </div>
+          </div>
+          <sc-if value="{{ leapAvail }}" hint-placeholder-val="{{ false }}">
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(42,31,58,0.92);cursor:pointer;min-height:36px">
+              <input type="checkbox" checked="{{ form.leap }}" onChange="{{ onLeap }}" style="width:18px;height:18px;accent-color:#6a37a8">
+              윤달(閏月)에 태어났어요
+            </label>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span style="font-size:12.5px;color:rgba(42,31,58,0.72)">태어난 시각</span>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <input type="time" value="{{ form.time }}" onChange="{{ onTime }}" disabled="{{ form.unknownTime }}" style="flex:1;min-width:150px;height:52px;border:1px solid #dccbf0;background:#f5effc;border-radius:12px;padding:0 16px;font-size:16px;color:#2a1f3a;color-scheme:light;opacity:{{ timeOpacity }}">
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(42,31,58,0.92);cursor:pointer;min-height:44px;white-space:nowrap">
+              <input type="checkbox" checked="{{ form.unknownTime }}" onChange="{{ onUnknown }}" style="width:18px;height:18px;accent-color:#6a37a8">
+              시간을 몰라요
+            </label>
+          </div>
+          <span style="font-size:12px;color:rgba(42,31,58,0.60);line-height:1.65;word-break:keep-all">서울 경도 기준 진태양시(약 −32분)로 보정하고, 23시 이후는 다음 날 자시로 봐요.</span>
+        </div>
+
+        <sc-if value="{{ hasErr }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:14px;color:#9a2a1e;background:rgba(196,85,63,.22);border:1px solid rgba(196,85,63,.5);border-radius:12px;padding:10px 14px">{{ err }}</div>
+        </sc-if>
+
+        <button type="submit" style="height:60px;border:none;border-radius:14px;background:linear-gradient(135deg,#8a52d0,#4a1f8a);color:#fff;font-weight:600;font-size:17px;letter-spacing:.04em;cursor:pointer;box-shadow:0 10px 26px rgba(74,31,138,.35)" style-hover="filter:brightness(1.08)">내 사주 풀이 보기 →</button>
+      </form>
+    </main>
+
+    <footer style="font-size:11.5px;color:#fff;text-shadow:0 1px 6px rgba(40,10,80,.85);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>Photo · Unsplash</span>
+      <span>사주 풀이는 삶을 돌아보는 참고 자료예요</span>
+    </footer>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="02 결과" style="position:relative;min-height:100vh;background:#b89ad8;color:#2a1f3a;font-family:'Gowun Dodum',sans-serif;display:flex;flex-direction:column">
+  <div ref="{{ bgRef }}" style="position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;overflow:hidden;background:#b89ad8;transform:translateZ(0)">
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-cover.jpg');background-size:cover;background-position:60% center;animation:bgIn .7s ease both;display:{{ bgd.cover }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-chart.jpg');background-size:cover;background-position:42% center;animation:bgIn .7s ease both;display:{{ bgd.chart }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-el2.jpg');background-size:cover;background-position:50% center;animation:bgIn .7s ease both;display:{{ bgd.el }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-char.jpg');background-size:cover;background-position:50% center;animation:bgIn .7s ease both;display:{{ bgd.char }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-money.jpg');background-size:cover;background-position:25% center;animation:bgIn .7s ease both;display:{{ bgd.money }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-job.jpg');background-size:cover;background-position:22% center;animation:bgIn .7s ease both;display:{{ bgd.job }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-love.jpg');background-size:cover;background-position:38% center;animation:bgIn .7s ease both;display:{{ bgd.love }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-health.jpg');background-size:cover;background-position:55% center;animation:bgIn .7s ease both;display:{{ bgd.health }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-daeun.jpg');background-size:cover;background-position:50% center;animation:bgIn .7s ease both;display:{{ bgd.daeun }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-year.jpg');background-size:cover;background-position:50% center;animation:bgIn .7s ease both;display:{{ bgd.year }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-month.jpg');background-size:cover;background-position:50% center;animation:bgIn .7s ease both;display:{{ bgd.month }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-warn.jpg');background-size:cover;background-position:50% center;animation:bgIn .7s ease both;display:{{ bgd.warn }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-luck.jpg');background-size:cover;background-position:50% center;animation:bgIn .7s ease both;display:{{ bgd.luck }}"></div>
+    <div style="position:absolute;inset:0;background-image:url('./img/m/hd-ai.jpg');background-size:cover;background-position:42% center;animation:bgIn .7s ease both;display:{{ bgd.ai }}"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,24,110,.55) 0%,rgba(110,60,180,.15) 30%,rgba(90,44,150,.28) 70%,rgba(58,24,110,.55) 100%)"></div>
+  </div>
+
+  <div style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(42,31,58,0.22)">
+    <div style="max-width:480px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0">
+        <div style="flex:none;width:32px;height:32px;background:linear-gradient(135deg,#8a52d0,#3a1867);color:#2a1f3a;border:1.5px solid #e6c98f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:11px;line-height:1.05;border-radius:6px"><span>天</span><span>地</span></div>
+        <span style="font-size:14px;color:rgba(42,31,58,0.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.nm }}의 사주 · {{ r.iljuHan }}일주</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex:none">
+        <span style="font-size:14px;color:#7a44c4;font-weight:500;white-space:nowrap">{{ pageNo }} <span style="color:rgba(42,31,58,0.52)">/ {{ pageTotal }}</span></span>
+        <button onClick="{{ onSave }}" disabled="{{ saving }}" style="height:36px;padding:0 16px;border:none;background:linear-gradient(135deg,#8a52d0,#4a1f8a);color:#fff;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap" style-hover="filter:brightness(1.1)">{{ saveShort }}</button>
+      </div>
+    </div>
+    <nav style="max-width:480px;margin:0 auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="13">
+        <button onClick="{{ t.go }}" style="flex:none;white-space:nowrap;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid {{ t.bd }};background:{{ t.bg }};color:{{ t.color }};cursor:pointer" style-hover="border-color:rgba(42,31,58,0.47)">{{ t.label }}</button>
+      </sc-for>
+    </nav>
+  </div>
+
+  <main style="position:relative;z-index:1;flex:1;width:100%;max-width:480px;margin:0 auto;padding:0 14px">
+    <div ref="{{ capRef }}" style="display:flex;flex-direction:column">
+    <div data-cap-only="1" style="display:none;flex-direction:column;gap:14px;padding:26px 2px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="flex:none;width:30px;height:30px;background:linear-gradient(135deg,#8a52d0,#3a1867);color:#2a1f3a;border:1.5px solid #e6c98f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:10.5px;line-height:1.05;border-radius:6px"><span>天</span><span>地</span></div>
+          <span style="font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:16px;letter-spacing:.04em;white-space:nowrap">천지사주</span>
+        </div>
+        <span style="font-size:12.5px;color:rgba(42,31,58,0.82);white-space:nowrap">{{ r.nm }}의 사주 · {{ r.iljuHan }}일주</span>
+      </div>
+      <div data-cap-move="1" style="background:rgba(252,249,255,.94);border:2px solid #e4c68c;border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:16px;margin-bottom:4px">
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13.5px;line-height:1.5">
+          <span style="color:rgba(42,31,58,0.62);white-space:nowrap">양력</span><span>{{ r.solarStr }}</span>
+          <span style="color:rgba(42,31,58,0.62);white-space:nowrap">음력</span><span>{{ r.lunarStr }}</span>
+          <span style="color:rgba(42,31,58,0.62);white-space:nowrap">시각</span><span>{{ r.hourStr }}</span>
+          <span style="color:rgba(42,31,58,0.62);white-space:nowrap">성별 · 띠</span><span>{{ r.gender }} · {{ r.animal }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ heroPillars }}" as="p" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px;border-radius:14px;background:{{ p.heroBg }};border:1px solid {{ p.heroBd }}">
+              <span style="font-size:11.5px;color:rgba(42,31,58,0.72);white-space:nowrap">{{ p.label }}</span>
+              <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:43px;line-height:1;color:{{ p.stem.glow }}">{{ p.stem.han }}</span>
+              <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:43px;line-height:1;color:{{ p.branch.glow }}">{{ p.branch.han }}</span>
+              <span style="font-size:10.5px;color:rgba(42,31,58,0.67);white-space:nowrap">{{ p.stem.ko }} · {{ p.branch.ko }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{ isCover }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:28px;animation:pgIn .55s ease both">
+        <header style="color:#fff;min-height:44vh;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:40px 4px 8px">
+          <span style="font-size:11.5px;letter-spacing:.3em;color:#ffe27a;text-shadow:0 1px 6px rgba(40,10,80,.7)">四柱命式 · 總評</span>
+          <h1 style="margin:0;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:57px;line-height:1.08;letter-spacing:-.03em;word-break:keep-all;text-shadow:0 0 24px rgba(170,110,255,.9),0 2px 12px rgba(40,10,80,.6)">{{ r.nm }}의 사주</h1>
+          <p style="margin:0;font-family:'Nanum Myeongjo',serif;font-size:18px;line-height:1.6;color:#fff;text-shadow:0 1px 8px rgba(40,10,80,.75);word-break:keep-all;max-width:760px;text-wrap:balance">{{ r.headline }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ keywords }}" as="k" hint-placeholder-count="4">
+              <span style="font-size:13px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);white-space:nowrap">{{ k }}</span>
+            </sc-for>
+          </div>
+        </header>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+          <div style="background:rgba(252,249,255,.94);backdrop-filter:blur(22px);border:2px solid #e4c68c;border-radius:22px;padding:20px 16px;display:flex;flex-direction:column;gap:18px">
+            <span style="font-size:12.5px;color:rgba(42,31,58,0.67)">사주 원국</span>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ heroPillars }}" as="p" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:14px;background:{{ p.heroBg }};border:1px solid {{ p.heroBd }}">
+                  <span style="font-size:12px;color:rgba(42,31,58,0.72);white-space:nowrap">{{ p.label }}</span>
+                  <span style="font-size:11px;color:rgba(42,31,58,0.62);white-space:nowrap">{{ p.stem.god }}</span>
+                  <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:49px;line-height:1;color:{{ p.stem.glow }}">{{ p.stem.han }}</span>
+                  <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:49px;line-height:1;color:{{ p.branch.glow }}">{{ p.branch.han }}</span>
+                  <span style="font-size:11px;color:rgba(42,31,58,0.62);white-space:nowrap">{{ p.branch.god }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:rgba(252,249,255,.94);backdrop-filter:blur(22px);border:2px solid #e4c68c;border-radius:22px;padding:20px 16px;display:flex;flex-direction:column;gap:16px">
+            <span style="font-size:12.5px;color:rgba(42,31,58,0.67)">기본 정보</span>
+            <div style="display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14.5px;line-height:1.5">
+              <span style="color:rgba(42,31,58,0.62);white-space:nowrap">양력</span><span>{{ r.solarStr }}</span>
+              <span style="color:rgba(42,31,58,0.62);white-space:nowrap">음력</span><span>{{ r.lunarStr }}</span>
+              <span style="color:rgba(42,31,58,0.62);white-space:nowrap">시각</span><span>{{ r.hourStr }}</span>
+              <span style="color:rgba(42,31,58,0.62);white-space:nowrap">성별 · 띠</span><span>{{ r.gender }} · {{ r.animal }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto">
+              <div style="padding:12px 14px;border-radius:14px;background:#f5effc;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:rgba(42,31,58,0.62)">강약</span><span style="font-weight:600;font-size:15px;white-space:nowrap">{{ r.strLabel }}</span></div>
+              <div style="padding:12px 14px;border-radius:14px;background:rgba(216,178,106,.16);display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:rgba(42,31,58,0.62)">용신</span><span style="font-weight:600;font-size:15px;color:#5a2c96;white-space:nowrap">{{ r.yongLabel }}</span></div>
+              <div style="padding:12px 14px;border-radius:14px;background:#f5effc;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:rgba(42,31,58,0.62)">대운수</span><span style="font-weight:600;font-size:15px;white-space:nowrap">{{ r.startAge }}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:rgba(252,249,255,.94);backdrop-filter:blur(22px);border:2px solid #e4c68c;border-radius:22px;padding:20px 16px;display:flex;flex-direction:column;gap:16px">
+          <p style="margin:0;font-family:'Gowun Dodum',sans-serif;font-size:16px;line-height:1.95;color:rgba(42,31,58,0.95);word-break:keep-all;text-wrap:pretty">{{ r.lede }}</p>
+          <span style="font-size:12.5px;color:rgba(42,31,58,0.67);margin-top:8px">차례</span>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+            <sc-for list="{{ toc }}" as="t" hint-placeholder-count="13">
+              <button onClick="{{ t.go }}" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid #dccbf0;background:#f5effc;cursor:pointer;text-align:left;color:#2a1f3a" style-hover="background:#ece2f8">
+                <span style="font-size:12px;color:#7a44c4;font-weight:600;min-width:20px">{{ t.page }}</span>
+                <span style="font-size:15px;flex:1">{{ t.label }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{ curSecs }}" as="sec" hint-placeholder-count="0">
+      <div style="display:flex;flex-direction:column;gap:24px;animation:pgIn .55s ease both">
+        <header style="color:#fff;min-height:40vh;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:40px 4px 6px">
+          <span style="font-size:11.5px;letter-spacing:.24em;color:#ffe27a;text-shadow:0 1px 6px rgba(40,10,80,.7);white-space:nowrap">CHAPTER {{ sec.no }} · {{ sec.han }}</span>
+          <h2 style="margin:0;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:57px;line-height:1.06;letter-spacing:-.03em;word-break:keep-all;text-shadow:0 0 24px rgba(170,110,255,.9),0 2px 12px rgba(40,10,80,.6)">{{ sec.title }}</h2>
+          <p style="margin:0;font-family:'Nanum Myeongjo',serif;font-size:16px;line-height:1.6;color:#fff;text-shadow:0 1px 8px rgba(40,10,80,.75);word-break:keep-all;max-width:640px">{{ sec.tagline }}</p>
+        </header>
+
+        <section id="{{ sec.id }}" style="background:rgba(252,249,255,.94);backdrop-filter:blur(24px);border:2px solid #e4c68c;border-radius:24px;padding:24px 18px;display:flex;flex-direction:column;gap:32px;box-shadow:0 16px 40px rgba(40,10,80,.28)">
+
+          <sc-if value="{{ sec.isChart }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,12px)">
+              <sc-for list="{{ sec.pillars }}" as="p" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:center;padding:12px clamp(4px,1vw,10px) 14px;border-radius:16px;background:{{ p.heroBg }};border:1px solid {{ p.heroBd }}">
+                  <span style="font-size:13px;font-weight:600;white-space:nowrap">{{ p.label }}</span>
+                  <span style="font-size:11.5px;color:rgba(42,31,58,0.67);white-space:nowrap">{{ p.stem.god }}</span>
+                  <div style="aspect-ratio:1;border-radius:12px;background:{{ p.stem.bg }};color:{{ p.stem.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+                    <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:41px;line-height:1">{{ p.stem.han }}</span>
+                    <span style="font-size:11px;opacity:.85;white-space:nowrap">{{ p.stem.ko }}</span>
+                  </div>
+                  <div style="aspect-ratio:1;border-radius:12px;background:{{ p.branch.bg }};color:{{ p.branch.fg }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">
+                    <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:41px;line-height:1">{{ p.branch.han }}</span>
+                    <span style="font-size:11px;opacity:.85;white-space:nowrap">{{ p.branch.ko }}</span>
+                  </div>
+                  <span style="font-size:11.5px;color:rgba(42,31,58,0.67);white-space:nowrap">{{ p.branch.god }}</span>
+                  <div style="border-top:1px solid #e3d6f3;padding-top:8px;display:flex;flex-direction:column;gap:3px">
+                    <span style="font-size:10.5px;color:rgba(42,31,58,0.57)">지장간</span>
+                    <span style="font-family:'Nanum Myeongjo',serif;font-size:14px">{{ p.hidden }}</span>
+                    <span style="font-size:10.5px;color:rgba(42,31,58,0.57);margin-top:4px">12운성</span>
+                    <span style="font-size:13px">{{ p.unseong }}</span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sec.isEl }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <sc-for list="{{ sec.elements }}" as="e" hint-placeholder-count="5">
+                <div style="display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center">
+                  <div style="width:48px;height:48px;border-radius:14px;background:{{ e.bg }};color:{{ e.fg }};display:flex;align-items:center;justify-content:center;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:30px">{{ e.han }}</div>
+                  <div style="display:flex;flex-direction:column;gap:7px">
+                    <div style="display:flex;justify-content:space-between;font-size:13.5px;color:rgba(42,31,58,0.87)"><span>{{ e.ko }} · {{ e.rel }}</span><span>{{ e.count }}개 · {{ e.pct }}</span></div>
+                    <div style="height:8px;border-radius:4px;background:#ece2f8;overflow:hidden"><div style="height:100%;width:{{ e.bar }};background:{{ e.glow }};border-radius:4px"></div></div>
+                  </div>
+                  <span style="font-size:12.5px;font-weight:600;min-width:34px;text-align:right;color:{{ e.glow }}">{{ e.status }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sec.isDaeun }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px">
+              <sc-for list="{{ sec.daeun }}" as="d" hint-placeholder-count="9">
+                <div style="flex:none;width:104px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 16px;border-radius:16px;background:{{ d.curBg }};border:1px solid {{ d.curBd }}">
+                  <span style="font-weight:600;font-size:15px;white-space:nowrap">{{ d.age }}</span>
+                  <span style="font-size:10.5px;letter-spacing:.12em;color:#7a44c4;min-height:14px;white-space:nowrap">{{ d.curLabel }}</span>
+                  <div style="width:54px;height:54px;border-radius:12px;background:{{ d.sbg }};color:{{ d.sfg }};display:flex;align-items:center;justify-content:center;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:35px">{{ d.sHan }}</div>
+                  <div style="width:54px;height:54px;border-radius:12px;background:{{ d.bbg }};color:{{ d.bfg }};display:flex;align-items:center;justify-content:center;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:35px">{{ d.bHan }}</div>
+                  <span style="font-size:11.5px;color:rgba(42,31,58,0.72);text-align:center;line-height:1.5;white-space:nowrap">{{ d.sg }}<br>{{ d.bg }}</span>
+                  <span style="font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:{{ d.rbg }};color:{{ d.rfg }};white-space:nowrap">{{ d.rate }}</span>
+                  <span style="font-size:10.5px;color:rgba(42,31,58,0.57);white-space:nowrap">{{ d.years }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sec.isMonth }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px">
+              <sc-for list="{{ sec.months }}" as="mo" hint-placeholder-count="12">
+                <div style="border-radius:16px;background:#f5effc;border:1px solid #dccbf0;padding:18px;display:flex;flex-direction:column;gap:10px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                    <div style="display:flex;align-items:baseline;gap:8px">
+                      <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:30px;white-space:nowrap">{{ mo.label }}</span>
+                      <span style="font-family:'Nanum Myeongjo',serif;font-size:14px;color:rgba(42,31,58,0.62);white-space:nowrap">{{ mo.han }}</span>
+                    </div>
+                    <span style="font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:{{ mo.rbg }};color:{{ mo.rfg }};white-space:nowrap">{{ mo.rate }}</span>
+                  </div>
+                  <span style="font-size:12px;color:rgba(42,31,58,0.62)">{{ mo.range }} · {{ mo.gods }}</span>
+                  <p style="margin:0;font-family:'Gowun Dodum',sans-serif;font-size:15px;line-height:1.85;color:rgba(42,31,58,0.95);text-wrap:pretty;word-break:keep-all">{{ mo.text }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ sec.isLuck }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+              <sc-for list="{{ sec.luck }}" as="lk" hint-placeholder-count="4">
+                <div style="border-radius:16px;background:#f5effc;border:1px solid #dccbf0;padding:18px;display:flex;flex-direction:column;gap:10px">
+                  <span style="font-size:12px;color:rgba(42,31,58,0.62)">{{ lk.label }}</span>
+                  <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:26px;line-height:1.4;word-break:keep-all">{{ lk.value }}</span>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ lk.sw }}" as="w"><span style="width:28px;height:28px;border-radius:50%;background:{{ w.c }};box-shadow:0 0 0 1px rgba(42,31,58,0.37)"></span></sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;flex-direction:column;gap:30px;max-width:720px">
+            <sc-for list="{{ sec.paras }}" as="pa" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <sc-if value="{{ pa.hasH }}" hint-placeholder-val="{{ true }}">
+                  <h3 style="margin:0;font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:27px;color:#5a2c96;word-break:keep-all">{{ pa.h }}</h3>
+                </sc-if>
+                <p style="margin:0;font-family:'Gowun Dodum',sans-serif;font-size:16px;line-height:1.95;color:rgba(42,31,58,0.95);text-wrap:pretty;word-break:keep-all">{{ pa.t }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-for>
+
+    </div>
+
+    <div style="display:flex;justify-content:center;padding:24px 0 0">
+      <button onClick="{{ onSave }}" disabled="{{ saving }}" style="width:100%;height:56px;padding:0 20px;border:none;border-radius:16px;background:linear-gradient(135deg,#8a52d0,#4a1f8a);color:#fff;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px rgba(74,31,138,.35)" style-hover="filter:brightness(1.08)">{{ saveLabel }}</button>
+    </div>
+
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;padding:22px 0 4px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="13">
+        <button onClick="{{ t.go }}" aria-label="{{ t.label }}" style="width:{{ t.dotW }};height:7px;padding:0;border:none;border-radius:4px;background:{{ t.dot }};cursor:pointer;transition:width .25s"></button>
+      </sc-for>
+    </div>
+    <nav style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 0 6px">
+      <button onClick="{{ onPrev }}" disabled="{{ noPrev }}" style="height:52px;padding:0 14px;border-radius:14px;border:1px solid #dccbf0;background:rgba(252,249,255,.9);backdrop-filter:blur(14px);color:#2a1f3a;cursor:pointer;opacity:{{ prevOpacity }};font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" style-hover="background:rgba(42,31,58,0.26)">← {{ prevLabel }}</button>
+      <button onClick="{{ onNext }}" disabled="{{ noNext }}" style="height:52px;padding:0 14px;border-radius:14px;border:none;background:linear-gradient(135deg,#8a52d0,#4a1f8a);color:#fff;font-weight:600;cursor:pointer;opacity:{{ nextOpacity }};font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" style-hover="background:#fff">{{ nextLabel }} →</button>
+    </nav>
+    <div style="display:flex;justify-content:center;padding:12px 0 0">
+      <button onClick="{{ onBack }}" style="width:100%;height:48px;padding:0 22px;border:1px solid #cdb6ea;background:rgba(252,249,255,.9);backdrop-filter:blur(12px);color:rgba(42,31,58,0.95);border-radius:999px;font-size:14px;cursor:pointer;white-space:nowrap" style-hover="background:#ece2f8">다른 사람 사주 보기 · 다시 입력</button>
+    </div>
+  </main>
+
+
+  <div aria-hidden="true" style="position:fixed;left:-10000px;top:0;width:400px;height:711px;overflow:hidden;pointer-events:none">
+    <div ref="{{ posterRef }}" style="position:relative;width:400px;height:711px;overflow:hidden;background:#07090d;color:#f1ebdf;font-family:'Gowun Dodum',sans-serif">
+      <img alt="" style="position:absolute;left:0;top:0;width:400px;height:711px;object-fit:cover;object-position:{{ pv.pos }}">
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,13,.5) 0%,rgba(7,9,13,.12) 14%,rgba(7,9,13,.25) 30%,rgba(7,9,13,.82) 50%,rgba(7,9,13,.94) 70%,#07090d 100%)"></div>
+      <div style="position:relative;height:711px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div style="display:flex;align-items:center;gap:9px">
+            <div style="flex:none;width:28px;height:28px;background:linear-gradient(135deg,#8a52d0,#3a1867);color:#2a1f3a;border:1.5px solid #e6c98f;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:10px;line-height:1.05;border-radius:5px"><span>天</span><span>地</span></div>
+            <span style="font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:15px;letter-spacing:.04em;white-space:nowrap">천지사주</span>
+          </div>
+          <span style="font-size:11.5px;color:rgba(42,31,58,0.92);white-space:nowrap">{{ r.nm }}의 사주 · {{ r.iljuHan }}일주</span>
+        </div>
+        <div style="flex:1"></div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <span style="font-size:10.5px;letter-spacing:.26em;color:#7a44c4;white-space:nowrap">{{ pv.kicker }}</span>
+          <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:49px;line-height:1.08;letter-spacing:-.03em;word-break:keep-all;text-shadow:0 3px 20px rgba(0,0,0,.5)">{{ pv.title }}</span>
+          <span style="font-family:'Nanum Myeongjo',serif;font-size:14px;line-height:1.5;color:rgba(42,31,58,0.95);word-break:keep-all">{{ pv.sub }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ heroPillars }}" as="p" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;background:rgba(14,16,22,.6);border:1px solid {{ p.heroBd }}">
+              <span style="font-size:10px;color:rgba(42,31,58,0.72);white-space:nowrap">{{ p.label }}</span>
+              <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:30px;line-height:1;color:{{ p.stem.glow }}">{{ p.stem.han }}</span>
+              <span style="font-family:'Nanum Brush Script',cursive;font-weight:400;font-size:30px;line-height:1;color:{{ p.branch.glow }}">{{ p.branch.han }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:rgba(252,249,255,.94);border:2px solid #e4c68c;border-radius:16px;padding:16px 16px;display:flex;flex-direction:column;gap:13px">
+          <sc-for list="{{ pv.items }}" as="it" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <span style="font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:14.5px;color:#5a2c96;word-break:keep-all">{{ it.h }}</span>
+              <span style="font-family:'Gowun Dodum',sans-serif;font-size:12.5px;line-height:1.7;color:rgba(42,31,58,0.95);word-break:keep-all">{{ it.t }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:10px;color:rgba(42,31,58,0.57)">
+          <span>{{ r.solarStr }} · {{ r.gender }}</span>
+          <span>{{ pageNo }} / {{ pageTotal }} · {{ pv.label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ hasPreview }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:100;background:rgba(6,4,14,.94);display:flex;flex-direction:column;align-items:center;padding:14px 14px 18px;gap:12px">
+      <div style="width:100%;max-width:480px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <span style="font-size:15px;font-weight:600;color:#f1ebdf">{{ previewTitle }}</span>
+        <button onClick="{{ onClosePreview }}" aria-label="닫기" style="width:44px;height:44px;border:none;border-radius:50%;background:#ece2f8;color:#2a1f3a;font-size:22px;cursor:pointer">×</button>
+      </div>
+      <div style="flex:1;min-height:0;width:100%;max-width:480px;display:flex;align-items:center;justify-content:center">
+        <img ref="{{ previewImgRef }}" alt="저장할 사주 이미지" style="max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)">
+      </div>
+      <sc-if value="{{ previewMulti }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button onClick="{{ onPrevImg }}" aria-label="이전 장" style="height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:20px;background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer">◀ 이전</button>
+          <span style="font-size:15px;color:#f1ebdf;font-weight:600">{{ previewIdxLabel }}</span>
+          <button onClick="{{ onNextImg }}" aria-label="다음 장" style="height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:20px;background:rgba(255,255,255,.08);color:#fff;font-size:14px;cursor:pointer">다음 ▶</button>
+        </div>
+      </sc-if>
+      <span style="max-width:480px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.8);text-align:center;word-break:keep-all">{{ saveGuide }}</span>
+      <sc-if value="{{ inApp }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ onExternal }}" style="width:100%;max-width:480px;height:50px;border:1px solid #e8c98a;border-radius:14px;background:rgba(232,201,138,.12);color:#f0d49a;font-weight:600;font-size:15px;cursor:pointer">기본 브라우저로 열기</button>
+      </sc-if>
+      <div style="width:100%;max-width:480px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <button onClick="{{ onDownload }}" style="height:54px;border:none;border-radius:14px;background:linear-gradient(135deg,#8a52d0,#4a1f8a);color:#fff;font-weight:600;font-size:15px;cursor:pointer">사진에 저장</button>
+        <button onClick="{{ onShare }}" style="height:54px;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;cursor:pointer">공유하기</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <footer style="position:relative;z-index:1;max-width:480px;width:100%;margin:0 auto;padding:30px 18px 40px;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:rgba(255,255,255,.9);text-shadow:0 1px 6px rgba(40,10,80,.7);line-height:1.75;word-break:keep-all">
+    <span>만세력은 천문 계산으로 절기 시각을 구하고, 서울 경도 기준 진태양시와 한국 서머타임·옛 표준시(1954–61)를 반영했어요. 음력 변환은 1900–2049년을 지원해요.</span>
+    <span>사주 풀이는 자신을 돌아보는 참고 자료예요. 건강, 투자, 법률처럼 중요한 결정은 전문가와 상의하세요. Photos · Unsplash</span>
+  </footer>
+</div>
+</sc-if>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'input', page: 0, form: { name: '', gender: 'F', cal: 'solar', leap: false, y: '1992', m: '3', d: '15', time: '07:30', unknownTime: false }, res: null, err: '', ai: { status: 'idle', paras: [], msg: '' } };
+  componentDidMount() {
+    try { const s = localStorage.getItem('myeonggyeong_form'); if (s) this.setState({ form: { ...this.state.form, ...JSON.parse(s) } }); } catch (e) {}
+    const chk = () => {
+      if (!window.Saju) { this._t = setTimeout(chk, 100); return; }
+      this.setState({ ready: true });
+      const m = /#r=(\d+)/.exec(location.hash || '');
+      if (m && localStorage.getItem('myeonggyeong_form')) { setTimeout(() => { this.submit(); setTimeout(() => this.setState({ page: Math.min(12, +m[1]) }), 0); }, 50); history.replaceState(null, '', location.pathname + location.search); }
+    };
+    chk();
+    this._key = e => {
+      if (this.state.screen !== 'result') return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') this.go(this.state.page + 1);
+      if (e.key === 'ArrowLeft') this.go(this.state.page - 1);
+    };
+    window.addEventListener('keydown', this._key);
+  }
+  preloadBg() {
+    const box = this.bgRef.current; if (!box) return;
+    this._pre = this._pre || {};
+    const layers = Array.from(box.children).slice(0, 14);
+    const order = [this.state.page, this.state.page + 1, this.state.page - 1, this.state.page + 2];
+    order.forEach(i => {
+      const d = layers[i]; if (!d) return;
+      const m = /url\("?(.*?)"?\)/.exec(d.style.backgroundImage || ''); if (!m || this._pre[m[1]]) return;
+      const im = new Image(); im.decoding = 'async'; im.src = m[1]; this._pre[m[1]] = im;
+      if (im.decode) im.decode().catch(() => {});
+    });
+  }
+  componentDidUpdate(pp, ps) {
+    const i = this.previewImgRef && this.previewImgRef.current, p = this.state.preview; if (i && p && i.getAttribute('src') !== p.url) i.src = p.url;
+    if (this.state.screen === 'result' && (ps.page !== this.state.page || ps.screen !== this.state.screen)) setTimeout(() => this.preloadBg(), 50);
+  }
+  componentWillUnmount() { clearTimeout(this._t); window.removeEventListener('keydown', this._key); }
+  setF(k, v) { this.setState(s => ({ form: { ...s.form, [k]: v }, err: '' })); }
+  go(p) {
+    const n = Math.max(0, Math.min(12, p));
+    if (n === this.state.page) return;
+    this.setState({ page: n });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  submit() {
+    if (!window.Saju) return;
+    const f = this.state.form;
+    const y = +f.y, m = +f.m, d = +f.d;
+    if (!f.y || y < 1930 || y > 2025) { this.setState({ err: '태어난 해를 1930~2025 사이의 네 자리 숫자로 입력해 주세요.' }); return; }
+    if (!m || m < 1 || m > 12) { this.setState({ err: '태어난 달을 1~12 사이로 입력해 주세요.' }); return; }
+    if (!d || d < 1 || d > 31) { this.setState({ err: '태어난 날을 1~31 사이로 입력해 주세요.' }); return; }
+    if (!f.unknownTime && !f.time) { this.setState({ err: '태어난 시각을 입력하거나 "시간을 몰라요"를 선택해 주세요.' }); return; }
+    try {
+      const res = window.Saju.run(f);
+      this.setState({ screen: 'result', page: 0, res, err: '', ai: { status: 'idle', paras: [], msg: '' } });
+      localStorage.setItem('myeonggyeong_form', JSON.stringify(f));
+      window.scrollTo(0, 0);
+    } catch (e) { this.setState({ err: e.message || '날짜를 다시 확인해 주세요.', screen: 'input' }); }
+  }
+  capRef = React.createRef();
+  bgRef = React.createRef();
+  posterRef = React.createRef();
+  posterBgRef = React.createRef();
+  previewImgRef = React.createRef();
+  fileName() {
+    const labels = ['총평', '원국', '오행', '성격', '재물', '직업', '연애결혼', '건강', '대운', '2027신년', '월별', '주의할점', '개운법', 'AI심화'];
+    const name = ((this.state.res && this.state.res.name) || '사주').replace(/[\\/:*?"<>|\s]/g, '');
+    return `천지사주_${name}_${String(this.state.page + 1).padStart(2, '0')}_${labels[this.state.page]}.png`;
+  }
+  async savePage() {
+    if (this.state.saving || !this.state.res) return;
+    this.setState({ saving: true });
+    try {
+      const v = this.renderVals(), pv = v.pv, r = v.r, res = this.state.res, page = this.state.page;
+      const W = 1080, H = 1920, M = 40;
+      let c, ctx; const newCanvas = () => { c = document.createElement('canvas'); c.width = W; c.height = H; ctx = c.getContext('2d'); };
+      newCanvas();
+      const layer = this.bgRef.current && this.bgRef.current.children[page];
+      const mm = layer && /url\("?(.*?)"?\)/.exec(getComputedStyle(layer).backgroundImage || '');
+      const img = await new Promise(rs => { const i = new Image(); i.onload = () => rs(i); i.onerror = () => rs(null); i.src = mm ? mm[1] : pv.img; setTimeout(() => rs(i.complete && i.naturalWidth ? i : null), 12000); });
+      const FM = "'Nanum Myeongjo', serif", FS = "'Gowun Dodum', sans-serif", FBR = "'Nanum Brush Script', cursive";
+      const EHM = { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' };
+      const PAS = { '목': ['#d3eecf', '#b5e0ae'], '화': ['#fbd2da', '#f6b8c6'], '토': ['#fbeab0', '#f5da86'], '금': ['#dcdcf6', '#c5c6ef'], '수': ['#cfe0f8', '#b3cdf2'] };
+      const L = ['#fbf7ff', '#ece2f8', '#6a37a8', '#3a1867', '#5a2c96'];
+      const TH = { cover: [...L, '命'], 'sec-chart': [...L, '柱'], 'sec-el': ['#f4fbf1', '#dcefd3', '#3f7a4a', '#22502c', '#2f6b3b', '五'], 'sec-char': ['#f3f6fd', '#dae4f7', '#3d5a9a', '#223a6e', '#34508c', '性'], 'sec-money': ['#fff9ec', '#f7e2b4', '#a0661a', '#5e3a08', '#8a5a12', '財'], 'sec-job': ['#f2f5fb', '#d6e0f2', '#2c4a7c', '#172c52', '#2c4a7c', '業'], 'sec-love': ['#fff3f8', '#fad6e6', '#c2427a', '#86204e', '#b02e66', '愛'], 'sec-health': ['#f2fbf4', '#d6edde', '#3a8a5a', '#1f5a36', '#2a7248', '健'], 'sec-daeun': [...L, '運'], 'sec-year': ['#fff4f0', '#f8d8cd', '#b5402e', '#7a2216', '#a33a28', '丁'], 'sec-month': ['#f4f4fd', '#deDEF6', '#4b4aa0', '#2a2970', '#3f3e96', '月'], 'sec-warn': ['#f8f4f6', '#e8dde3', '#8a2f4a', '#43182a', '#8a2f3e', '忌'], 'sec-luck': ['#fffaeb', '#f5e6b8', '#a8801e', '#6b4e08', '#8a6510', '福'], ai: [...L, '深'] };
+      const key = page === 0 ? 'cover' : page === 13 ? 'ai' : res.sections[page - 1].id;
+      const t = TH[key] || TH.cover, th = { c1: t[0], c2: t[1], b1: t[2], b2: t[3], ink: t[4], icon: t[5] };
+      const hp = v.heroPillars, ord = ['년', '월', '일', '시'].map(k => hp.find(p => String(p.label).indexOf(k) === 0)).filter(Boolean);
+      const pills = ord.length === 4 ? ord : hp.slice().reverse();
+      const allText = ['천지사주당신의인생을밝혀드립니다기본정보사주명식이름생년월일태어난시성별띠:()·?', pv.title, pv.fullSub, r.nm, r.solarStr, r.hourStr, r.gender, r.animal, pv.label, ...pv.items.map(i => i.h + i.sents.join(' ')), ...pills.map(p => p.label + p.stem.ko + p.branch.ko), '木火土金水命柱五性財業愛健運丁月忌福深0123456789'].join('');
+      if (document.fonts && document.fonts.load) {
+        try { await Promise.race([Promise.all([document.fonts.load(`800 40px ${FM}`, allText), document.fonts.load(`400 40px ${FS}`, allText), document.fonts.load(`400 40px 'Black Han Sans'`, allText), document.fonts.load(`400 40px ${FBR}`, allText)]), new Promise(rs => setTimeout(rs, 7000))]); } catch (e) {}
+      }
+      const rr = (x, y, w, h, rad) => { ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); };
+      const wrap = (text, maxW) => {
+        const out = []; let line = '';
+        const pushLong = w => { let s = ''; for (const ch of w) { if (ctx.measureText(s + ch).width > maxW && s) { out.push(s); s = ch; } else s += ch; } return s; };
+        String(text || '').split(' ').forEach(w => { const tt = line ? line + ' ' + w : w; if (ctx.measureText(tt).width <= maxW) line = tt; else { if (line) out.push(line); line = ctx.measureText(w).width > maxW ? pushLong(w) : w; } });
+        if (line) out.push(line); return out;
+      };
+      const fitFont = (txt, weight, size, fam, maxW) => { let s = size; ctx.font = `${weight} ${s}px ${fam}`; while (s > 16 && ctx.measureText(txt).width > maxW) { s -= 1; ctx.font = `${weight} ${s}px ${fam}`; } return s; };
+      const panel = (x, y, w, h, bg) => {
+        ctx.save(); ctx.shadowColor = 'rgba(20,6,40,.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+        rr(x, y, w, h, 30); ctx.fillStyle = bg; ctx.fill(); ctx.restore();
+        ctx.lineWidth = 4; ctx.strokeStyle = '#e4c68c'; rr(x, y, w, h, 30); ctx.stroke();
+        ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(150,110,200,.35)'; rr(x + 10, y + 10, w - 20, h - 20, 22); ctx.stroke();
+      };
+      const ribbon = (cy, text, glyph, c1, c2) => {
+        ctx.font = `400 64px ${FBR}`; const tw = ctx.measureText(text).width;
+        const h = 84, w = tw + 190, x = (W - w) / 2, y = cy - h / 2;
+        const g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, c2); g.addColorStop(.5, c1); g.addColorStop(1, c2);
+        ctx.save(); ctx.shadowColor = 'rgba(20,6,40,.5)'; ctx.shadowBlur = 18; rr(x, y, w, h, 42); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#e8cb8f'; rr(x, y, w, h, 42); ctx.stroke();
+        [[x - 18, cy], [x + w + 18, cy]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.moveTo(dx, dy - 14); ctx.lineTo(dx + 14, dy); ctx.lineTo(dx, dy + 14); ctx.lineTo(dx - 14, dy); ctx.closePath(); ctx.fillStyle = '#e8cb8f'; ctx.fill(); });
+        const gx = x + 62; const rg = ctx.createRadialGradient(gx - 8, cy - 8, 4, gx, cy, 32); rg.addColorStop(0, '#ffffff'); rg.addColorStop(1, '#dcc8f4');
+        ctx.beginPath(); ctx.arc(gx, cy, 31, 0, Math.PI * 2); ctx.fillStyle = rg; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#e8cb8f'; ctx.stroke();
+        ctx.fillStyle = c2; ctx.font = `800 34px ${FM}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(glyph, gx, cy + 2);
+        ctx.fillStyle = '#fff'; ctx.font = `400 64px ${FBR}`; ctx.textAlign = 'left'; ctx.fillText(text, x + 112, cy + 3);
+        ctx.textBaseline = 'alphabetic';
+      };
+      const PX = M, PW = W - M * 2;
+      const infoY = 300, infoH = 232;
+      const pY = infoY + infoH + 64, pH = 284;
+      const showP = page <= 1;
+      const drawBg = () => {
+      // background photo + violet night tint
+      ctx.fillStyle = '#1a0b33'; ctx.fillRect(0, 0, W, H);
+      if (img) {
+        const pos = (pv.pos || 'center').split(' ');
+        const toF = s => s === 'left' || s === 'top' ? 0 : s === 'right' || s === 'bottom' ? 1 : /%$/.test(s) ? parseFloat(s) / 100 : .5;
+        const px = toF(pos[0]), py = toF(pos[1] || 'center');
+        const ir = img.naturalWidth / img.naturalHeight, cr = W / H; let sw, sh, sx, sy;
+        if (ir > cr) { sh = img.naturalHeight; sw = sh * cr; sx = (img.naturalWidth - sw) * px; sy = 0; } else { sw = img.naturalWidth; sh = sw / cr; sx = 0; sy = (img.naturalHeight - sh) * py; }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      }
+      const og = ctx.createLinearGradient(0, 0, 0, H);
+      og.addColorStop(0, 'rgba(58,24,110,.5)'); og.addColorStop(.2, 'rgba(120,70,190,.16)'); og.addColorStop(.6, 'rgba(110,60,180,.22)'); og.addColorStop(1, 'rgba(58,24,110,.5)');
+      ctx.fillStyle = og; ctx.fillRect(0, 0, W, H);
+      };
+      const drawHead = () => {
+      // title
+      ctx.textAlign = 'center';
+      ctx.save(); ctx.shadowColor = 'rgba(190,140,255,.95)'; ctx.shadowBlur = 46;
+      ctx.font = `400 168px ${FBR}`; ctx.fillStyle = '#fff'; ctx.fillText('천지사주', W / 2, 170); ctx.shadowBlur = 16; ctx.fillText('천지사주', W / 2, 170); ctx.restore();
+      ctx.font = `400 54px ${FBR}`;
+      const seg = [['당신의 ', '#fff'], ['인생', '#ffe27a'], ['을 밝혀드립니다', '#fff']];
+      const sw2 = seg.reduce((a, s) => a + ctx.measureText(s[0]).width, 0); let sx2 = (W - sw2) / 2;
+      ctx.textAlign = 'left'; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12;
+      seg.forEach(s => { ctx.fillStyle = s[1]; ctx.fillText(s[0], sx2, 236); sx2 += ctx.measureText(s[0]).width; }); ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(M + 30, 222); ctx.lineTo((W - sw2) / 2 - 24, 222); ctx.moveTo((W + sw2) / 2 + 24, 222); ctx.lineTo(W - M - 30, 222); ctx.stroke();
+      // 기본정보
+      panel(PX, infoY, PW, infoH, 'rgba(250,246,255,.95)');
+      ribbon(infoY - 2, '기본정보', '命', '#5a2c96', '#2e1260');
+      const sc = { x: PX + 124, y: infoY + infoH / 2 + 10 };
+      const sg = ctx.createRadialGradient(sc.x - 20, sc.y - 30, 10, sc.x, sc.y, 80); sg.addColorStop(0, '#d7b8ff'); sg.addColorStop(.55, '#7440b8'); sg.addColorStop(1, '#2e1260');
+      ctx.save(); ctx.shadowColor = 'rgba(160,100,240,.8)'; ctx.shadowBlur = 30; ctx.beginPath(); ctx.arc(sc.x, sc.y, 76, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill(); ctx.restore();
+      ctx.lineWidth = 3; ctx.strokeStyle = '#e8cb8f'; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.font = `800 86px ${FM}`; ctx.fillText('命', sc.x, sc.y + 4);
+      const rows = [['이름', res.name || '—'], ['생년월일', (r.solarStr || '').replace(/^양력\s*/, '') + ' (양력)'], ['태어난 시', (r.hourStr || '').split(' · ').slice(0, 2).join(' · ')], ['성별 · 띠', (r.gender || '') + ' · ' + String(r.animal || '').split(' · ').pop()]];
+      const rx = PX + 236, rTop = infoY + 66, rH = 46;
+      rows.forEach((row, i) => {
+        const cy = rTop + i * rH;
+        rr(rx, cy - 19, 168, 38, 19); ctx.fillStyle = '#e5d6f7'; ctx.fill();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#4a2384'; ctx.font = `600 26px ${FS}`; ctx.fillText(row[0], rx + 84, cy + 1);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#4a2384'; ctx.fillText(':', rx + 186, cy);
+        fitFont(row[1], 400, 30, FS, PX + PW - (rx + 214) - 36); ctx.fillStyle = '#21182e'; ctx.fillText(row[1], rx + 214, cy + 1);
+      });
+      ctx.textBaseline = 'alphabetic';
+      // 사주명식
+      if (showP) {
+      panel(PX, pY, PW, pH, 'rgba(252,249,255,.95)');
+      ribbon(pY - 2, '사주명식', '柱', '#5a2c96', '#2e1260');
+      const cw = (PW - 60) / 4;
+      pills.forEach((p, i) => {
+        const x = PX + 30 + i * cw, e = p.unknown ? '' : String(p.stem.ko || '').slice(1), col = PAS[e] || ['#e9e5ef', '#dad3e4'];
+        if (i) { ctx.save(); ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(140,110,180,.45)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, pY + 50); ctx.lineTo(x, pY + pH - 20); ctx.stroke(); ctx.restore(); }
+        const bx = x + 14, bw = cw - 28;
+        rr(bx, pY + 50, bw, 40, 18); ctx.fillStyle = col[1]; ctx.fill();
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2a1f3a'; ctx.font = `600 26px ${FS}`; ctx.fillText(p.label, x + cw / 2, pY + 71);
+        rr(bx, pY + 98, bw, 138, 18); ctx.fillStyle = col[0]; ctx.fill();
+        const s = p.unknown ? '?' : String(p.stem.ko || '?')[0], b = p.unknown ? '?' : String(p.branch.ko || '?')[0];
+        ctx.fillStyle = '#1d1530'; ctx.font = `400 56px 'Black Han Sans', sans-serif`; ctx.fillText(s, x + cw / 2, pY + 136);
+        ctx.fillText(b, x + cw / 2, pY + 198);
+        ctx.font = `400 25px ${FS}`; ctx.fillStyle = '#3a2d4c'; ctx.fillText(e ? `(${e}·${EHM[e]})` : '(시간 모름)', x + cw / 2, pY + 260);
+      });
+      ctx.textBaseline = 'alphabetic';
+      }
+      };
+      // chapter panel — every paragraph, split across phone-size images when needed
+      const cY1 = showP ? pY + pH + 64 : infoY + infoH + 64, CY2 = 250, BOT = H - 60, inX = PX + 46, inW = PW - 92;
+      ctx.font = `400 54px ${FBR}`; const tagLines = wrap(pv.fullSub || '', inW).slice(0, 2);
+      const HEADH = 46, GAP = 22;
+      const start1 = cY1 + 62 + tagLines.length * 54 + 32, cap1 = BOT - 30 - start1;
+      const startN = CY2 + 72, capN = BOT - 30 - startN;
+      const build = fs => { ctx.font = `400 ${fs}px ${FS}`; return pv.items.map(it => ({ h: it.h, lines: wrap(it.sents.join(' '), inW) })); };
+      const totalH = (items, lh) => items.reduce((a, it) => a + HEADH + it.lines.length * lh, 0) + Math.max(0, items.length - 1) * GAP;
+      let fs = 28, items = build(28), lh = Math.round(28 * 1.52);
+      for (const f of [28, 27, 26]) { const its = build(f), l = Math.round(f * 1.52); if (totalH(its, l) <= cap1) { fs = f; items = its; lh = l; break; } }
+      const pages = [[]]; let used = 0, cap = cap1;
+      const room = h => used + h <= cap;
+      const nextPage = () => { pages.push([]); used = 0; cap = capN; };
+      items.forEach(it => {
+        const gap = pages[pages.length - 1].length ? GAP : 0;
+        const need = Math.min(it.lines.length, 2);
+        if (!room(gap + HEADH + need * lh)) nextPage();
+        const g2 = pages[pages.length - 1].length ? GAP : 0;
+        pages[pages.length - 1].push({ t: 'h', s: it.h, cont: false }); used += g2 + HEADH;
+        it.lines.forEach((ln, li) => {
+          if (!room(lh)) { nextPage(); pages[pages.length - 1].push({ t: 'h', s: it.h + ' (이어서)', cont: true }); used += HEADH; }
+          pages[pages.length - 1].push({ t: 'l', s: ln }); used += lh;
+        });
+      });
+      const nP = pages.length, outs = [], base = this.fileName();
+      for (let k = 0; k < nP; k++) {
+        if (k) newCanvas();
+        drawBg();
+        let y;
+        if (k === 0) {
+          drawHead();
+          panel(PX, cY1, PW, BOT - cY1, th.c1);
+          ribbon(cY1 - 2, pv.title.length > 7 ? pv.label : pv.title, th.icon, th.ink, th.b2);
+          const usedH = totalH(items, lh);
+          y = cY1 + 62 + (nP === 1 ? Math.max(0, (cap1 - usedH) / 2) * .5 : 0);
+          ctx.textAlign = 'center'; ctx.font = `400 54px ${FBR}`; ctx.fillStyle = th.b1;
+          tagLines.forEach(l => { y += 50; ctx.fillText(l, W / 2, y); y += 4; });
+          ctx.strokeStyle = th.c2; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(W / 2 - 220, y + 12); ctx.quadraticCurveTo(W / 2, y + 4, W / 2 + 220, y + 12); ctx.stroke();
+          y += 32;
+        } else {
+          ctx.textAlign = 'center';
+          ctx.save(); ctx.shadowColor = 'rgba(190,140,255,.95)'; ctx.shadowBlur = 36;
+          ctx.font = `400 120px ${FBR}`; ctx.fillStyle = '#fff'; ctx.fillText('천지사주', W / 2, 140); ctx.restore();
+          panel(PX, CY2, PW, BOT - CY2, th.c1);
+          ribbon(CY2 - 2, (pv.title.length > 7 ? pv.label : pv.title) + ` ${k + 1}/${nP}`, th.icon, th.ink, th.b2);
+          y = startN;
+        }
+        ctx.textAlign = 'left';
+        pages[k].forEach((row, ri) => {
+          if (row.t === 'h') {
+            if (ri) y += GAP;
+            ctx.beginPath(); ctx.moveTo(inX, y + 20); ctx.lineTo(inX + 10, y + 10); ctx.lineTo(inX + 20, y + 20); ctx.lineTo(inX + 10, y + 30); ctx.closePath(); ctx.fillStyle = th.b1; ctx.fill();
+            ctx.fillStyle = th.b2; fitFont(row.s, 400, 42, FBR, inW - 32); ctx.fillText(row.s, inX + 32, y + 32); y += HEADH;
+          } else {
+            ctx.fillStyle = '#2a2233'; ctx.font = `400 ${fs}px ${FS}`; ctx.fillText(row.s, inX, y + fs); y += lh;
+          }
+        });
+        ctx.textAlign = 'center'; ctx.font = `400 26px ${FS}`; ctx.fillStyle = 'rgba(255,255,255,.75)';
+        ctx.fillText(`천지사주 · ${r.nm || ''}의 사주 · ${v.pageNo} / ${v.pageTotal} ${pv.label}${nP > 1 ? ` · ${k + 1}/${nP}장` : ''}`, W / 2, H - 26);
+        const blob = await new Promise(rs => c.toBlob(rs, 'image/png'));
+        const fname = nP > 1 ? base.replace(/\.png$/, `_${k + 1}of${nP}.png`) : base;
+        outs.push({ blob, fname });
+      }
+      (this._blobUrls || []).forEach(u => URL.revokeObjectURL(u));
+      if (this._blobUrl) URL.revokeObjectURL(this._blobUrl);
+      this._files = outs.map(o => new File([o.blob], o.fname, { type: 'image/png' }));
+      this._blobUrls = outs.map(o => URL.createObjectURL(o.blob));
+      this._file = this._files[0]; this._blobUrl = this._blobUrls[0];
+      const list = outs.map((o, i) => ({ url: this._blobUrls[i], fname: o.fname }));
+      this.setState({ preview: { url: list[0].url, fname: list[0].fname, list, idx: 0 } });
+    } catch (e) { alert('이미지 저장 중 문제가 생겼어요. 다시 시도해 주세요.'); }
+    this.setState({ saving: false });
+  }
+  async oldSave3() {
+    if (this.state.saving || !this.state.res) return;
+    this.setState({ saving: true });
+    try {
+      const v = this.renderVals(), pv = v.pv, r = v.r, page = this.state.page;
+      const W = 1080, H = 1920, PAD = 56;
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const ctx = c.getContext('2d');
+      const layer = this.bgRef.current && this.bgRef.current.children[page];
+      const mm = layer && /url\("?(.*?)"?\)/.exec(getComputedStyle(layer).backgroundImage || '');
+      const src = mm ? mm[1] : pv.img;
+      const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; setTimeout(() => res(i.complete && i.naturalWidth ? i : null), 12000); });
+      const FM = "'Nanum Myeongjo', serif", FB = "'Gowun Batang', serif", FS = "'IBM Plex Sans KR', sans-serif";
+      const allText = [pv.title, pv.fullSub, pv.kicker, r.nm, r.iljuHan, r.solarStr, r.gender, pv.label, '운명아카이브命鏡?0123456789·/', ...pv.items.map(i => i.h + i.sents.join(' ')), ...v.heroPillars.map(p => p.label + p.stem.han + p.branch.han)].join('');
+      if (document.fonts && document.fonts.load) {
+        try { await Promise.race([Promise.all([document.fonts.load(`800 40px ${FM}`, allText), document.fonts.load(`400 40px ${FM}`, allText), document.fonts.load(`400 40px ${FB}`, allText), document.fonts.load(`400 40px ${FS}`, allText)]), new Promise(res => setTimeout(res, 6000))]); } catch (e) {}
+      }
+      const rr = (x, y, w, h, rad) => { ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); };
+      const wrap = (text, maxW) => {
+        const out = []; let line = '';
+        const pushLong = w => { let s = ''; for (const ch of w) { if (ctx.measureText(s + ch).width > maxW && s) { out.push(s); s = ch; } else s += ch; } return s; };
+        String(text).split(' ').forEach(w => {
+          const t = line ? line + ' ' + w : w;
+          if (ctx.measureText(t).width <= maxW) line = t;
+          else { if (line) out.push(line); line = ctx.measureText(w).width > maxW ? pushLong(w) : w; }
+        });
+        if (line) out.push(line); return out;
+      };
+      // layout fit
+      const cardX = PAD, cardW = W - PAD * 2, cardPad = 46, innerW = cardW - cardPad * 2;
+      const cfgs = [{ n: 3, max: 4, fs: 34 }, { n: 3, max: 4, fs: 32 }, { n: 3, max: 3, fs: 32 }, { n: 3, max: 3, fs: 30 }, { n: 2, max: 4, fs: 32 }];
+      ctx.font = `800 100px ${FM}`; const titleLines = wrap(pv.title, W - PAD * 2);
+      ctx.font = `400 38px ${FM}`; const subLines = wrap(pv.fullSub || '', W - PAD * 2).slice(0, 3);
+      const topBlockH = 30 + 28 + titleLines.length * 112 + 14 + subLines.length * 56;
+      let lay;
+      for (const cf of cfgs) {
+        const lh = Math.round(cf.fs * 1.72);
+        ctx.font = `400 ${cf.fs}px ${FB}`;
+        const items = pv.items.slice(0, cf.n).map(it => {
+          let t = it.sents[0] || '';
+          for (let k = 1; k < it.sents.length; k++) {
+            if (wrap(t, innerW).length >= 3) break;
+            const cand = t + ' ' + it.sents[k];
+            if (wrap(cand, innerW).length > cf.max) break;
+            t = cand;
+          }
+          return { h: it.h, lines: wrap(t, innerW) };
+        });
+        const cardH = cardPad * 2 + items.reduce((a, it) => a + 52 + 12 + it.lines.length * lh, 0) + (items.length - 1) * 40;
+        const bottom = H - PAD - 34 - 40;
+        const cardY = bottom - cardH, pilY = cardY - 36 - 232, topY = pilY - 40 - topBlockH;
+        lay = { cf, lh, items, cardH, cardY, pilY, topY };
+        if (topY >= 250) break;
+      }
+      // background
+      ctx.fillStyle = '#07090d'; ctx.fillRect(0, 0, W, H);
+      if (img) {
+        const pos = (pv.pos || 'center').split(' ');
+        const toF = t => t === 'left' || t === 'top' ? 0 : t === 'right' || t === 'bottom' ? 1 : /%$/.test(t) ? parseFloat(t) / 100 : .5;
+        const px = toF(pos[0]), py = toF(pos[1] || 'center');
+        const ir = img.naturalWidth / img.naturalHeight, cr = W / H; let sw, sh, sx, sy;
+        if (ir > cr) { sh = img.naturalHeight; sw = sh * cr; sx = (img.naturalWidth - sw) * px; sy = 0; }
+        else { sw = img.naturalWidth; sh = sw / cr; sx = 0; sy = (img.naturalHeight - sh) * py; }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      }
+      const ct = Math.max(0, lay.topY) / H;
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, 'rgba(7,9,13,.6)'); g.addColorStop(.1, 'rgba(7,9,13,.12)');
+      g.addColorStop(Math.max(.12, ct - .12), 'rgba(7,9,13,.18)'); g.addColorStop(Math.min(.95, ct + .06), 'rgba(7,9,13,.72)');
+      g.addColorStop(1, 'rgba(7,9,13,.93)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      // header
+      ctx.textBaseline = 'middle';
+      rr(PAD, 52, 76, 76, 14); ctx.fillStyle = '#c4553f'; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `800 28px ${FM}`;
+      ctx.fillText('命', PAD + 38, 75); ctx.fillText('鏡', PAD + 38, 105);
+      ctx.textAlign = 'left'; ctx.font = `800 40px ${FM}`; ctx.fillText('운명아카이브', PAD + 96, 92);
+      ctx.textAlign = 'right'; ctx.font = `400 30px ${FS}`; ctx.fillStyle = 'rgba(255,255,255,.88)';
+      ctx.fillText(`${r.nm}의 사주 · ${r.iljuHan}일주`, W - PAD, 92);
+      // title block
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      let y = lay.topY + 28;
+      ctx.fillStyle = '#e8c98a'; ctx.font = `400 28px ${FS}`;
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '7px';
+      ctx.fillText(pv.kicker, PAD, y);
+      if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+      y += 30;
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 30;
+      ctx.fillStyle = '#f6efe2'; ctx.font = `800 100px ${FM}`;
+      titleLines.forEach(l => { y += 104; ctx.fillText(l, PAD, y); y += 8; });
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = `400 38px ${FM}`; y += 6;
+      subLines.forEach(l => { y += 52; ctx.fillText(l, PAD, y); y += 4; });
+      ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+      // pillars
+      const pw = (W - PAD * 2 - 3 * 16) / 4;
+      v.heroPillars.forEach((p, i) => {
+        const x = PAD + i * (pw + 16), py0 = lay.pilY;
+        rr(x, py0, pw, 232, 28); ctx.fillStyle = 'rgba(12,14,19,.66)'; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = p.isDay ? 'rgba(216,178,106,.75)' : 'rgba(255,255,255,.16)'; ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.font = `400 26px ${FS}`; ctx.fillText(p.label, x + pw / 2, py0 + 50);
+        ctx.font = `800 62px ${FM}`;
+        ctx.fillStyle = p.stem.glow || '#f1ebdf'; ctx.fillText(p.stem.han, x + pw / 2, py0 + 132);
+        ctx.fillStyle = p.branch.glow || '#f1ebdf'; ctx.fillText(p.branch.han, x + pw / 2, py0 + 205);
+      });
+      ctx.textAlign = 'left';
+      // summary card
+      rr(cardX, lay.cardY, cardW, lay.cardH, 36); ctx.fillStyle = 'rgba(12,14,19,.74)'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.stroke();
+      y = lay.cardY + 46;
+      lay.items.forEach((it, i) => {
+        if (i) y += 40;
+        ctx.fillStyle = '#f0d49a'; ctx.font = `800 40px ${FM}`; ctx.fillText(it.h, cardX + 46, y + 40); y += 52 + 12;
+        ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = `400 ${lay.cf.fs}px ${FB}`;
+        it.lines.forEach(l => { ctx.fillText(l, cardX + 46, y + lay.cf.fs); y += lay.lh; });
+      });
+      // footer
+      ctx.font = `400 26px ${FS}`; ctx.fillStyle = 'rgba(255,255,255,.55)';
+      ctx.fillText(`${r.solarStr || ''} · ${r.gender || ''}`, PAD, H - PAD - 6);
+      ctx.textAlign = 'right'; ctx.fillText(`${v.pageNo} / ${v.pageTotal} · ${pv.label}`, W - PAD, H - PAD - 6);
+      const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+      const fname = this.fileName();
+      this._file = new File([blob], fname, { type: 'image/png' });
+      if (this._blobUrl) URL.revokeObjectURL(this._blobUrl);
+      this._blobUrl = URL.createObjectURL(blob);
+      this.setState({ preview: { url: this._blobUrl, fname } });
+    } catch (e) { alert('이미지 저장 중 문제가 생겼어요. 다시 시도해 주세요.'); }
+    this.setState({ saving: false });
+  }
+  async oldSave2() {
+    const el = this.posterRef.current; if (!el || this.state.saving) return;
+    if (!window.htmlToImage) { alert('이미지 저장 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+    this.setState({ saving: true });
+    try {
+      const im = el.querySelector('img');
+      const layer = this.bgRef.current && this.bgRef.current.children[this.state.page];
+      const mm = layer && /url\("?(.*?)"?\)/.exec(getComputedStyle(layer).backgroundImage || '');
+      if (im && mm && im.getAttribute('src') !== mm[1]) im.src = mm[1];
+      if (im && im.decode) { try { await im.decode(); } catch (e) {} }
+      if (im && !im.complete) await new Promise(r => { im.onload = r; im.onerror = r; setTimeout(r, 8000); });
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      await new Promise(r => setTimeout(r, 150));
+      const opts = { pixelRatio: 2.7, width: 400, height: 711, backgroundColor: '#07090d', cacheBust: false };
+      const race = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+      let url;
+      try { url = await race(window.htmlToImage.toPng(el, opts), 25000); }
+      catch (e) { url = await window.htmlToImage.toPng(el, { ...opts, skipFonts: true }); }
+      const fname = this.fileName();
+      try {
+        const blob = await (await fetch(url)).blob();
+        this._file = new File([blob], fname, { type: 'image/png' });
+        if (this._blobUrl) URL.revokeObjectURL(this._blobUrl);
+        this._blobUrl = URL.createObjectURL(blob);
+      } catch (e) { this._file = null; this._blobUrl = null; }
+      this.setState({ preview: { url, fname } });
+    } catch (e) { alert('이미지 저장 중 문제가 생겼어요. 다시 시도해 주세요.'); }
+    this.setState({ saving: false });
+  }
+  summary(res, sections, page, labels, ai) {
+    if (!res) return { img: '', pos: 'center', kicker: '', title: '', sub: '', label: '', items: [] };
+    const IMG = [['hd-cover','60% center'],['hd-chart','42% center'],['hd-el2','50% center'],['hd-char','50% center'],['hd-money','25% center'],['hd-job','22% center'],['hd-love','38% center'],['hd-health','55% center'],['hd-daeun','50% center'],['hd-year','50% center'],['hd-month','50% center'],['hd-warn','50% center'],['hd-luck','50% center'],['hd-ai','42% center']];
+    const HAN = ['總評','命式','五行','性格','財物','職業','緣分','健康','大運','丁未','月運','注意','開運','深化'];
+    const cut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const s = t.slice(0, n); const i = Math.max(s.lastIndexOf('요.'), s.lastIndexOf('다.')); return i > n * 0.4 ? s.slice(0, i + 2) : s.replace(/\s\S*$/, '') + '…'; };
+    const N = 82, fb = ['핵심', '흐름', '조언'];
+    let title = '총평', sub = res.headline, items;
+    if (page === 0) {
+      items = [{ h: '타고난 그릇', t: res.lede }, { h: '강약 · 용신', t: (res.strLabel || '') + ' 사주, 용신은 ' + (res.yongLabel || '') + '. 대운은 ' + (res.startAge || '') + '부터 바뀌어요.' }, { h: '핵심 키워드', t: (res.keywords || []).join(' · ') }];
+    } else if (page === 13) {
+      title = 'AI 심화 풀이'; sub = '여덟 글자 전체를 다시 읽다';
+      items = ai.status === 'done' ? ai.paras.slice(0, 3) : [{ h: '안내', t: '심화 풀이를 받은 뒤 저장하면 요약이 이 자리에 담겨요.' }];
+    } else {
+      const sec = sections[page - 1]; title = sec.title; sub = sec.tagline;
+      items = [];
+      (sec.paras || []).forEach((p, i) => { const pt = String(p.t || ''); if (!p.h && items.length) items[items.length - 1] = { h: items[items.length - 1].h, t: items[items.length - 1].t + ' ' + pt }; else items.push({ h: p.h || (i === 0 ? '한눈에' : '풀이'), t: pt }); });
+      if (sec.isEl && sec.elements) items.unshift({ h: '오행 분포', t: sec.elements.map(e => `${e.ko}(${e.han}) ${e.count}개 ${e.pct} — ${e.status}${e.rel ? '·' + e.rel : ''}`).join(' / ') });
+      if (sec.isDaeun && sec.daeun) items.push({ h: '대운표', t: sec.daeun.map(d => `${d.age}(${d.years}) ${d.ko} ${d.han} · ${d.rate}${d.isCur ? ' ◀ 지금' : ''}`).join(' / ') });
+      if (sec.isMonth && sec.months) sec.months.forEach(m => items.push({ h: `${m.label} ${m.ko}(${m.han}) · ${m.rate}`, t: `${m.range} · ${m.gods}. ${m.text}` }));
+      if (sec.isLuck && sec.luck) items.push({ h: '행운 포인트', t: sec.luck.map(l => `${l.label}: ${l.value}`).join(' / ') });
+    }
+    return {
+      img: './img/m/' + IMG[page][0] + '.jpg', pos: IMG[page][1],
+      kicker: 'CHAPTER ' + String(page + 1).padStart(2, '0') + ' · ' + HAN[page], title, sub: cut(sub, 40), label: labels[page],
+      items: items.map((p, i) => ({ h: p.h || fb[i] || '풀이', sents: (String(p.t || '').replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+["'”’)\]]*\s*|[^.!?]+$/g) || [String(p.t || '')]).map(x => x.trim()).filter(Boolean) })),
+      fullSub: sub
+    };
+  }
+  async oldSavePage() {
+    const el = this.capRef.current; if (!el || this.state.saving) return;
+    if (!window.htmlToImage) { alert('이미지 저장 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+    this.setState({ saving: true });
+    try {
+      const layers = this.bgRef.current ? Array.from(this.bgRef.current.children) : [];
+      const on = layers.find(d => getComputedStyle(d).display !== 'none' && getComputedStyle(d).backgroundImage.startsWith('url'));
+      const bgUrl = on ? getComputedStyle(on).backgroundImage : 'none', bgPos = on ? getComputedStyle(on).backgroundPosition : 'center';
+      this._prev = { bi: el.style.backgroundImage, bs: el.style.backgroundSize, bp: el.style.backgroundPosition, pd: el.style.padding };
+      if (this.state.page !== 0) {
+        const mv = el.querySelector('[data-cap-move]'), hdr = Array.from(el.querySelectorAll('header')).find(h => h.offsetParent || true);
+        if (mv && hdr) { this._mv = { mv, parent: mv.parentNode, next: mv.nextSibling }; hdr.after(mv); }
+      }
+      if (this.state.page !== 0) el.querySelectorAll('[data-cap-only]').forEach(n => { n.style.display = 'flex'; });
+      el.style.padding = '0 16px 28px';
+      const hEl = el.querySelector('header');
+      if (hEl) { this._hmh = hEl.style.minHeight; hEl.style.minHeight = '560px'; }
+      const hh = hEl ? Math.round(hEl.getBoundingClientRect().bottom - el.getBoundingClientRect().top) : 420;
+      el.style.backgroundImage = `linear-gradient(180deg,rgba(7,9,13,.35) 0px,rgba(7,9,13,.15) 90px,rgba(7,9,13,.55) ${hh}px,#07090d ${hh + 220}px), ${bgUrl}`;
+      let ratio = 1.5;
+      try { const m = /url\("?(.*?)"?\)/.exec(bgUrl); if (m) { const im = new Image(); im.src = m[1]; await im.decode(); ratio = im.naturalWidth / im.naturalHeight; } } catch (e) {}
+      const tH = hh + 260, W = el.offsetWidth;
+      el.style.backgroundSize = W / ratio >= tH ? '100% 100%, 100% auto' : `100% 100%, auto ${tH}px`;
+      el.style.backgroundRepeat = 'no-repeat, no-repeat';
+      el.style.backgroundPosition = `center top, ${bgPos.split(' ')[0]} top`;
+      el.style.padding = '0 16px 28px';
+      if (this.state.page !== 0) el.querySelectorAll('[data-cap-only]').forEach(n => { n.style.display = 'flex'; });
+      el.querySelectorAll('[data-cap-hide]').forEach(n => { n.style.display = 'none'; });
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      await new Promise(r => setTimeout(r, 200));
+      const opts = { pixelRatio: Math.max(2, 1080 / el.offsetWidth), backgroundColor: '#07090d', cacheBust: false, filter: n => !(n.dataset && n.dataset.noCap) };
+      const race = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+      let url;
+      try { url = await race(window.htmlToImage.toPng(el, opts), 25000); }
+      catch (e) { url = await window.htmlToImage.toPng(el, { ...opts, skipFonts: true }); }
+      const fname = this.fileName();
+      try {
+        const blob = await (await fetch(url)).blob();
+        this._file = new File([blob], fname, { type: 'image/png' });
+        if (this._blobUrl) URL.revokeObjectURL(this._blobUrl);
+        this._blobUrl = URL.createObjectURL(blob);
+      } catch (e) { this._file = null; this._blobUrl = null; }
+      this.setState({ preview: { url, fname } });
+    } catch (e) { alert('이미지 저장 중 문제가 생겼어요. 다시 시도해 주세요.'); }
+    if (this._prev) { const p = this._prev; el.style.backgroundImage = p.bi; el.style.backgroundSize = p.bs; el.style.backgroundPosition = p.bp; el.style.padding = p.pd; this._prev = null; }
+    if (this._mv) { const m = this._mv; m.parent.insertBefore(m.mv, m.next); this._mv = null; }
+    el.style.backgroundRepeat = '';
+    { const h = el.querySelector('header'); if (h && this._hmh !== undefined) { h.style.minHeight = this._hmh; this._hmh = undefined; } }
+    el.querySelectorAll('[data-cap-only]').forEach(n => { n.style.display = 'none'; });
+    el.querySelectorAll('[data-cap-hide]').forEach(n => { n.style.display = ''; });
+    this.setState({ saving: false });
+  }
+  env() {
+    const ua = navigator.userAgent || '';
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(ua);
+    const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+    return { ios, android, inApp, kakao: /KAKAOTALK/i.test(ua), mobile: ios || android };
+  }
+  async savePhoto() {
+    const p = this.state.preview; if (!p) return;
+    const e = this.env(), fs = this._files && this._files.length ? this._files : (this._file ? [this._file] : []);
+    if (e.mobile && !e.inApp && fs.length && navigator.canShare && navigator.canShare({ files: fs })) {
+      try { await navigator.share({ files: fs }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    this.download();
+  }
+  openExternal() {
+    const url = location.href.split('#')[0] + '#r=' + this.state.page, e = this.env();
+    if (e.kakao) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    else if (e.android) location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+    else { try { navigator.clipboard.writeText(url); alert('주소를 복사했어요. Safari에 붙여넣어 열어 주세요.'); } catch (er) { alert(url); } }
+  }
+  download() {
+    const p = this.state.preview; if (!p) return;
+    const list = p.list && p.list.length ? p.list : [{ url: this._blobUrl || p.url, fname: p.fname }];
+    list.forEach((it, i) => setTimeout(() => { const a = document.createElement('a'); a.href = it.url; a.download = it.fname; document.body.appendChild(a); a.click(); a.remove(); }, i * 450));
+  }
+  async share() {
+    const fs = this._files && this._files.length ? this._files : (this._file ? [this._file] : []);
+    if (fs.length && navigator.canShare && navigator.canShare({ files: fs })) {
+      try { await navigator.share({ files: fs, title: '천지사주' }); } catch (e) {}
+    } else this.download();
+  }
+  flipPreview(d) {
+    const p = this.state.preview; if (!p || !p.list || p.list.length < 2) return;
+    const idx = (((p.idx || 0) + d) % p.list.length + p.list.length) % p.list.length;
+    this.setState({ preview: { ...p, idx, url: p.list[idx].url, fname: p.list[idx].fname } });
+  }
+  back() { this.setState({ screen: 'input' }); window.scrollTo(0, 0); }
+  async askAI() {
+    const r = this.state.res; if (!r) return;
+    this.setState({ ai: { status: 'loading', paras: [], msg: '' } });
+    const prompt = `당신은 30년 경력의 한국 명리학 상담가입니다. 아래 사주 명식을 보고 친근한 상담 말투(~해요)로 심화 풀이를 써 주세요.
+좋은 말만 하지 말고 약점과 위험한 시기도 솔직하게 짚되, 반드시 구체적인 대처법을 함께 주세요. 뻔한 일반론 대신 이 명식의 글자 관계(합·충·십성·대운)를 근거로 말해 주세요.
+
+[명식]
+${r.summary}
+
+[구성] 아래 여섯 개 소제목을 각각 '## '로 시작하는 줄로 쓰고, 각 소제목 아래 2~3문단씩 써 주세요.
+## 이 사주의 핵심 구조
+## 인생의 전환점과 흐름
+## 지금 대운에서 해야 할 것과 하지 말아야 할 것
+## 2027년 정미년 구체적 조언
+## 사람·돈·일에서 반복되기 쉬운 패턴
+## 마지막으로 드리는 말
+전체 3000자 이상. 마크다운 강조(**)나 목록 기호는 쓰지 말고 문단으로만 쓰세요.`;
+    try {
+      if (!window.claude || !window.claude.complete) throw new Error('이 환경에서는 AI 풀이를 사용할 수 없어요.');
+      const out = await window.claude.complete(prompt);
+      const paras = []; let h = ''; let buf = [];
+      const flush = () => { if (buf.length) { paras.push({ h, hasH: !!h, t: buf.join(' ') }); h = ''; buf = []; } };
+      String(out).replace(/\*\*/g, '').split('\n').forEach(line => {
+        const l = line.trim();
+        if (!l) { flush(); return; }
+        if (/^#{1,4}\s/.test(l)) { flush(); h = l.replace(/^#+\s*/, ''); return; }
+        buf.push(l.replace(/^[-•]\s*/, ''));
+      });
+      flush();
+      this.setState({ ai: { status: 'done', paras, msg: '' } });
+    } catch (e) { this.setState({ ai: { status: 'error', paras: [], msg: e.message || '풀이를 불러오지 못했어요.' } }); }
+  }
+  poster(res, sections, page, labels, ai) {
+    if (!res) return { th: {}, info: [], pillars: [], paras: [], points: [], els: [], daeun: [], months: [], luck: [] };
+    const EHM = { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' };
+    const PAS = { '목': ['#d4efd0', '#bde4b8'], '화': ['#fbd3db', '#f5bdc9'], '토': ['#fbedb5', '#f4df90'], '금': ['#e6e2f7', '#d3cdef'], '수': ['#d0e2f8', '#b9d2f3'] };
+    const L = ['#fbf7ff', '#ece2f8', '#6a37a8', '#3a1867', '#5a2c96'];
+    const TH = { cover: [...L, '命'], 'sec-chart': [...L, '柱'], 'sec-el': ['#f6fbf3', '#e1f0d9', '#3f7a4a', '#22502c', '#2f6b3b', '五'], 'sec-char': ['#f4f7fd', '#dde6f7', '#3d5a9a', '#223a6e', '#34508c', '性'], 'sec-money': ['#fffaf0', '#f8e6bf', '#9a6416', '#5e3a08', '#8a5a12', '財'], 'sec-job': ['#f3f6fb', '#d9e2f2', '#2c4a7c', '#172c52', '#2c4a7c', '業'], 'sec-love': ['#fff6fa', '#fbdeeb', '#c2427a', '#86204e', '#b8306a', '愛'], 'sec-health': ['#f4fbf5', '#daeedf', '#3a8a5a', '#1f5a36', '#2a7248', '健'], 'sec-daeun': [...L, '運'], 'sec-year': ['#fff6f3', '#f9ddd3', '#b5402e', '#7a2216', '#a33a28', '丁'], 'sec-month': ['#f5f5fd', '#e0e0f6', '#4b4aa0', '#2a2970', '#3f3e96', '月'], 'sec-warn': ['#f8f5f6', '#e8e0e4', '#7a3a4c', '#43182a', '#8a2f3e', '忌'], 'sec-luck': ['#fffbef', '#f6eac2', '#a8801e', '#6b4e08', '#8a6510', '福'], ai: [...L, '深'] };
+    const cut = (t, n) => { t = String(t || ''); if (t.length <= n) return t; const s = t.slice(0, n); const i = Math.max(s.lastIndexOf('요. '), s.lastIndexOf('다. ')); return i > n * 0.45 ? s.slice(0, i + 2) : s.replace(/\s\S*$/, '') + '…'; };
+    let key = 'cover', title = '총평', sub = res.headline, paras = [{ h: '', t: res.lede }], points = res.keywords || [], sec = null;
+    if (page === 13) { key = 'ai'; title = 'AI 심화'; sub = '여덟 글자 전체를 다시 읽다'; paras = ai.status === 'done' ? ai.paras.slice(0, 3) : [{ h: '', t: '심화 풀이를 받은 뒤 저장하면 이 자리에 담겨요.' }]; points = []; }
+    else if (page >= 1 && sections[page - 1]) { sec = sections[page - 1]; key = sec.id; title = sec.title; sub = sec.tagline; paras = sec.paras.slice(0, 3); points = sec.paras.slice(3).filter(p => p.h).slice(0, 4).map(p => p.h); }
+    const t = TH[key] || TH.cover;
+    const pills = res.pillars.slice().reverse().map((p, i) => {
+      const e = p.unknown ? '' : (p.stem.ko || '').slice(1); const c = PAS[e] || ['#e8e4ee', '#d8d2e2'];
+      return { label: p.label, s: p.unknown ? '?' : p.stem.ko[0], b: p.unknown ? '?' : p.branch.ko[0], han: p.unknown ? '—' : p.stem.han + p.branch.han, el: e ? '(' + e + '·' + EHM[e] + ')' : '(시간 모름)', bg: c[0], lb: c[1], bl: i ? '2px dashed rgba(150,120,190,.35)' : 'none' };
+    });
+    const solar = (res.solarStr || '').replace('양력 ', '') + ' (양력)';
+    return {
+      name: res.name || '당신', title, sub, pageLabel: labels[page],
+      th: { c1: t[0], c2: t[1], b1: t[2], b2: t[3], ink: t[4], icon: t[5] },
+      info: [{ k: '이름', v: res.name || '—' }, { k: '생년월일', v: solar }, { k: '음력', v: (res.lunarStr || '').replace('음력 ', '') }, { k: '태어난 시', v: (res.hourStr || '').split(' · ').slice(0, 2).join(' · ') }, { k: '성별 · 띠', v: res.gender + ' · ' + (res.animal || '').split(' · ').pop() }],
+      pillars: pills,
+      paras: paras.map(p => ({ h: p.h || '', hasH: !!p.h, t: cut(p.t, 230) })),
+      points, hasPoints: points.length > 0,
+      isEl: !!(sec && sec.isEl), els: sec && sec.elements ? sec.elements : [],
+      isDaeun: !!(sec && sec.isDaeun), daeun: sec && sec.daeun ? sec.daeun.map(d => ({ ...d, cbg: d.isCur ? '#fff3d6' : 'rgba(255,255,255,.7)', cbd: d.isCur ? '#d8a84a' : 'rgba(90,60,140,.15)' })) : [],
+      isMonth: !!(sec && sec.isMonth), months: sec && sec.months ? sec.months.map(m => ({ ...m, label: m.label.replace(' (2028)', '') })) : [],
+      isLuck: !!(sec && sec.isLuck), luck: sec && sec.luck ? sec.luck : []
+    };
+  }
+  renderVals() {
+    const { form, res, ai, page } = this.state;
+    const on = { bg: '#5a2c96', fg: '#fff' }, off = { bg: 'transparent', fg: '#5a4a70' };
+    const ev = e => e.target.value;
+    const pad = n => String(n).padStart(2, '0');
+    const BG = {
+      'sec-chart': ['chart', 'center', '여덟 글자, 내가 태어난 순간의 하늘'],
+      'sec-el': ['el', 'center', '나무·불·흙·쇠·물, 다섯 기운의 균형'],
+      'sec-char': ['v-char5', 'center 35%', '거울에 비친 나, 타고난 기질과 그림자'],
+      'sec-money': ['money', 'center', '돈이 들어오는 길과 새어 나가는 곳'],
+      'sec-job': ['v-job4', 'center', '어디서 일할 때 가장 빛나는지'],
+      'sec-love': ['v-love', '45% 8%', '어떤 사람과, 언제, 어떻게'],
+      'sec-health': ['v-health2', 'center', '타고난 체질과 조심할 곳'],
+      'sec-daeun': ['daeun', 'center', '10년마다 바뀌는 인생의 계절'],
+      'sec-year': ['v-year', 'center', '붉은 양의 해, 정미년(丁未年)'],
+      'sec-month': ['v-cal', 'center', '절기로 나눈 열두 달의 흐름'],
+      'sec-warn': ['v-warn', 'center', '미리 알면 피할 수 있는 폭풍'],
+      'sec-luck': ['luck', 'center', '부족한 기운을 채우는 생활 속 방법']
+    };
+    const pillars = res ? res.pillars : [];
+    const decorate = p => ({ ...p, heroBg: p.isDay ? '#fff4da' : '#f6f0fd', heroBd: p.isDay ? '#d8a84a' : '#e0d0f2', stem: { ...p.stem, glow: p.stem.ink || p.stem.glow }, branch: { ...p.branch, glow: p.branch.ink || p.branch.glow } });
+    const sections = res ? res.sections.map(s => ({ ...s, tagline: (BG[s.id] || [])[2] || '',
+      pillars: s.pillars ? s.pillars.map(decorate) : s.pillars,
+      elements: s.elements ? s.elements.map(e => ({ ...e, glow: ({ '木': '#3f8a52', '火': '#d0533c', '土': '#c08a2a', '金': '#8a7ab8', '水': '#3a6fb0' })[e.han] })) : s.elements,
+      daeun: s.daeun ? s.daeun.map(d => ({ ...d, curBg: d.isCur ? '#fff4da' : '#f6f0fd', curBd: d.isCur ? '#d8a84a' : '#e0d0f2' })) : s.daeun })) : [];
+    let bgKey = 'cover', bgPos = 'center 60%';
+    if (page >= 1 && page <= 12 && res) { const b = BG[res.sections[page - 1].id]; bgKey = b[0]; bgPos = b[1]; }
+    if (page === 13) bgKey = 'ai';
+    const short = ['원국', '오행', '성격', '재물', '직업', '연애·결혼', '건강', '대운', '2027 신년', '월별', '주의할 점', '개운법'];
+    const labels = ['총평'].concat(short);
+    const tabs = labels.map((label, i) => ({
+      label, go: () => this.go(i),
+      bg: i === page ? '#5a2c96' : 'rgba(255,255,255,.7)', color: i === page ? '#fff' : '#4a3566', bd: i === page ? '#5a2c96' : '#dccbf0',
+      dot: i === page ? '#fff' : 'rgba(255,255,255,.5)', dotW: i === page ? '24px' : '7px'
+    }));
+    const toc = sections.map((s, i) => ({ label: s.title, page: pad(i + 2), go: () => this.go(i + 1) }));
+    return {
+      isInput: this.state.screen === 'input' || !res, isResult: this.state.screen === 'result' && !!res,
+      form, err: this.state.err, hasErr: !!this.state.err,
+      leapAvail: form.cal === 'lunar' && !!window.Saju && window.Saju.leapMonth(+form.y) === +form.m,
+      segF: form.gender === 'F' ? on : off, segM: form.gender === 'M' ? on : off,
+      segS: form.cal === 'solar' ? on : off, segL: form.cal === 'lunar' ? on : off,
+      timeOpacity: form.unknownTime ? 0.4 : 1,
+      chips: ['원국표', '오행', '성격', '재물운', '직업', '연애·결혼', '건강', '10년 대운', '2027 신년운', '월별 운세', '개운법'],
+      onName: e => this.setF('name', ev(e)),
+      onY: e => this.setF('y', ev(e).replace(/\D/g, '')), onM: e => this.setF('m', ev(e).replace(/\D/g, '')),
+      onD: e => this.setF('d', ev(e).replace(/\D/g, '')), onTime: e => this.setF('time', ev(e)),
+      onLeap: e => this.setF('leap', e.target.checked), onUnknown: e => this.setF('unknownTime', e.target.checked),
+      onFemale: () => this.setF('gender', 'F'), onMale: () => this.setF('gender', 'M'),
+      onSolar: () => this.setF('cal', 'solar'), onLunar: () => this.setF('cal', 'lunar'),
+      onSample: () => this.setState({ form: { name: '김서연', gender: 'F', cal: 'solar', leap: false, y: '1991', m: '8', d: '23', time: '14:20', unknownTime: false }, err: '' }),
+      onSubmit: e => { e.preventDefault(); this.submit(); },
+      onBack: () => this.back(), onAI: () => this.askAI(),
+      r: res || {}, heroPillars: pillars.map(decorate), keywords: res ? res.keywords : [],
+      capRef: this.capRef, bgRef: this.bgRef, posterRef: this.posterRef, onSave: () => this.savePage(),
+      pv: this.summary(res, sections, page, labels, ai),
+      saving: !!this.state.saving, saveLabel: this.state.saving ? '이미지 만드는 중…' : '↓ 이 페이지 이미지로 저장', saveShort: this.state.saving ? '만드는 중…' : '↓ 저장',
+      
+      hasPreview: !!this.state.preview, previewImgRef: this.previewImgRef,
+      previewMulti: !!(this.state.preview && this.state.preview.list && this.state.preview.list.length > 1),
+      previewTitle: this.state.preview && this.state.preview.list && this.state.preview.list.length > 1 ? `이미지가 ${this.state.preview.list.length}장 만들어졌어요` : '이미지가 만들어졌어요',
+      previewIdxLabel: this.state.preview && this.state.preview.list ? `${(this.state.preview.idx || 0) + 1} / ${this.state.preview.list.length}` : '',
+      onPrevImg: () => this.flipPreview(-1), onNextImg: () => this.flipPreview(1),
+      onClosePreview: () => this.setState({ preview: null }), onDownload: () => this.savePhoto(), onShare: () => this.share(), onExternal: () => this.openExternal(),
+      ...(() => { const e = this.env(); return {
+        inApp: e.inApp,
+        saveGuide: e.inApp ? '이 앱 안에서는 바로 저장이 막혀 있어요. 이미지를 길게 눌러 저장하거나, 아래 버튼으로 브라우저에서 열어 주세요.'
+          : e.ios ? '「사진에 저장」을 누른 뒤 뜨는 창에서 「이미지 저장」을 누르면 사진 앱에 바로 들어가요.'
+          : e.android ? '「사진에 저장」을 누른 뒤 창에서 갤러리·저장을 고르거나, 이미지를 길게 눌러 저장하세요.'
+          : '「사진에 저장」을 누르면 파일로 내려받아요.' }; })(),
+      bgd: (() => { const keys = ['cover','chart','el','char','money','job','love','health','daeun','year','month','warn','luck','ai']; const o = {}; keys.forEach((k, i) => { o[k] = i === page ? 'block' : 'none'; }); return o; })(),
+      bgo: (() => { const keys = ['cover','chart','el','char','money','job','love','health','daeun','year','month','warn','luck','ai']; const o = {}; keys.forEach((k, i) => { o[k] = i === page ? 1 : 0; }); return o; })(),
+      bgList: [{ key: bgKey, url: `url("./img/${bgKey.startsWith('v-') ? bgKey : 'u-' + bgKey}.jpg")`, pos: bgPos }],
+      tabs, toc,
+      isCover: page === 0, isAI: page === 13,
+      curSecs: page >= 1 && page <= 12 && sections[page - 1] ? [sections[page - 1]] : [],
+      pageNo: pad(page + 1), pageTotal: pad(13),
+      onPrev: () => this.go(page - 1), onNext: () => this.go(page + 1),
+      noPrev: page === 0, noNext: page === 12,
+      prevOpacity: page === 0 ? 0.3 : 1, nextOpacity: page === 12 ? 0.3 : 1,
+      prevLabel: page > 0 ? labels[page - 1] : '처음', nextLabel: page < 12 ? labels[page + 1] : '끝',
+      aiIdle: ai.status === 'idle', aiLoading: ai.status === 'loading', aiError: ai.status === 'error', aiDone: ai.status === 'done',
+      aiMsg: ai.msg, aiParas: ai.paras
+    };
+  }
+}
+
+</script>
+</body>
+</html>
